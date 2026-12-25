@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="選物所 SELECT. — 日常好物一次選齊" />
+<link rel="icon" href="data:," />
+<title>選物所 SELECT.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f5f7; --surface:#ffffff; --surface2:#eef2f5;
+    --ink:#14202e; --muted:#5d6f80; --line:#dde5ec;
+    --accent:#f04e30; --accent-ink:#ffffff; --teal:#0e7c86;
+    --star:#f5a623; --shadow:0 18px 40px rgba(20,32,46,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c131b; --surface:#15202c; --surface2:#1b2938;
+      --ink:#eef4f8; --muted:#9db0c0; --line:#263646;
+      --accent:#ff6a4d; --teal:#2fb3bf; --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"DM Sans","Noto Sans TC",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button,select,input:not([type="checkbox"]){min-height:40px}
+  img,svg{display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  a{color:var(--teal)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb,var(--surface) 88%,transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:22px;letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand span{color:var(--accent)}
+  .brand small{display:block;font-size:10px;font-weight:700;letter-spacing:.34em;color:var(--muted)}
+  nav.main{display:flex;gap:4px}
+  nav.main a{
+    text-decoration:none;color:var(--muted);font-weight:700;font-size:15px;
+    padding:9px 12px;border-radius:999px;
+  }
+  nav.main a:hover{color:var(--ink);background:var(--surface2)}
+  .search{
+    flex:1 1 200px;display:flex;align-items:center;gap:8px;
+    background:var(--surface2);border:1px solid var(--line);
+    border-radius:999px;padding:0 14px;min-height:42px;
+  }
+  .search svg{flex:none;color:var(--muted)}
+  .search input{border:0;background:none;outline:none;width:100%;font-size:15px;min-height:40px}
+  .head-actions{display:flex;gap:8px;margin-left:auto}
+  .icon-btn{
+    position:relative;display:inline-flex;align-items:center;gap:7px;
+    border:1px solid var(--line);background:var(--surface);
+    border-radius:999px;padding:0 16px;font-weight:700;font-size:15px;min-height:42px;
+  }
+  .icon-btn:hover{border-color:var(--muted)}
+  .badge{
+    position:absolute;top:-7px;right:-5px;min-width:21px;height:21px;padding:0 5px;
+    border-radius:999px;background:var(--accent);color:#fff;
+    font-size:12px;font-weight:700;display:grid;place-items:center;
+  }
+  .badge[hidden]{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 34px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.12;margin:0 0 16px;font-weight:900;letter-spacing:.01em}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{color:var(--muted);font-size:17px;line-height:1.75;margin:0 0 26px;max-width:32em}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;border:1px solid transparent;padding:0 24px;
+    font-weight:700;font-size:16px;min-height:48px;text-decoration:none;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .hero-art{position:relative;min-height:430px}
+  .hero-card{
+    position:absolute;width:44%;border-radius:20px;padding:16px 18px;
+    box-shadow:var(--shadow);color:#1b2a3a;
+  }
+  .hero-card svg{width:54%;margin:4px auto 8px}
+  .hero-card .hc-name{font-weight:900;font-size:15px}
+  .hero-card .hc-price{font-weight:700;color:#f04e30}
+  .hc1{left:0;top:2%;background:#ffe3d9;transform:rotate(-5deg)}
+  .hc2{right:0;top:0;background:#d7ecec;transform:rotate(4deg)}
+  .hc3{left:28%;bottom:0;background:#fdeec9;transform:rotate(-2deg)}
+  .hero-chip{
+    display:inline-flex;align-items:center;background:var(--ink);color:var(--bg);
+    font-weight:700;font-size:14px;padding:0 18px;min-height:48px;border-radius:999px;
+    white-space:nowrap;
+  }
+
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:8px 0 30px}
+  .perk{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;display:flex;gap:14px;align-items:flex-start;
+  }
+  .perk .p-ico{
+    flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--surface2);color:var(--teal);
+  }
+  .perk b{display:block;font-size:16px;margin-bottom:3px}
+  .perk span{color:var(--muted);font-size:14px;line-height:1.55}
+
+  /* ---------- shop toolbar ---------- */
+  section.shop{padding:14px 0 56px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .sec-head h2{font-size:30px;font-weight:900;margin:0}
+  .sec-head .count{color:var(--muted);font-size:15px}
+  .toolbar{
+    display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px 16px;margin-bottom:22px;
+  }
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:0 18px;font-weight:700;font-size:15px;min-height:40px;
+  }
+  .chip:hover{border-color:var(--muted)}
+  .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tool-right{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .tool-right label{font-size:14px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:8px}
+  .tool-right select{
+    border:1px solid var(--line);background:var(--surface);border-radius:10px;
+    padding:0 10px;font-weight:700;font-size:15px;
+  }
+  input[type="range"]{accent-color:var(--accent);width:130px}
+  .fav-toggle.on{background:#ffe3d9;border-color:#f5b7a6;color:#c93a20}
+  @media (prefers-color-scheme: dark){.fav-toggle.on{background:#3d2620;color:#ffb59f;border-color:#6b3a2c}}
+
+  /* ---------- product grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .thumb{position:relative;aspect-ratio:4/3;display:grid;place-items:center}
+  .thumb svg{width:56%;height:auto}
+  .tag{
+    position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;
+    font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.04em;
+  }
+  .tag.sale{background:var(--accent)}
+  .fav-btn{
+    position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;
+    border:0;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#8aa0b2;
+    box-shadow:0 4px 12px rgba(20,32,46,.14);
+  }
+  .fav-btn.on{color:var(--accent)}
+  .fav-btn.on svg path{fill:currentColor}
+  .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .cat{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal)}
+  .card h3{margin:0;font-size:18px;font-weight:900;line-height:1.35}
+  .stars{color:var(--star);font-size:14px;letter-spacing:2px}
+  .stars span{color:var(--muted);letter-spacing:0;font-size:13px;margin-left:5px}
+  .dots{display:flex;gap:7px;margin:2px 0}
+  .dot{
+    width:22px;height:22px;border-radius:50%;border:2px solid var(--surface);
+    outline:1px solid var(--line);padding:0;min-height:22px;
+  }
+  .dot.on{outline:2px solid var(--ink)}
+  .price-row{display:flex;align-items:baseline;gap:9px;margin-top:auto;padding-top:6px}
+  .price{font-size:21px;font-weight:900}
+  .old{color:var(--muted);text-decoration:line-through;font-size:15px}
+  .card-actions{display:flex;gap:9px;margin-top:10px}
+  .add-btn{
+    flex:1;background:var(--ink);color:var(--bg);border:0;border-radius:12px;
+    font-weight:700;font-size:15px;min-height:44px;padding:0 10px;
+  }
+  .add-btn:hover{background:var(--accent);color:#fff}
+  .view-btn{
+    border:1px solid var(--line);background:var(--surface);border-radius:12px;
+    font-weight:700;font-size:15px;min-height:44px;padding:0 16px;
+  }
+  .view-btn:hover{border-color:var(--muted)}
+  .empty{
+    grid-column:1/-1;text-align:center;padding:64px 20px;color:var(--muted);
+    background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);
+  }
+  .empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:8px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14.5px}
+  .foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer .brand{font-size:18px}
+
+  /* ---------- drawer / modal / toast ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(10,18,26,.55);z-index:60;
+    opacity:0;pointer-events:none;transition:opacity .22s ease;
+  }
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);z-index:70;
+    background:var(--surface);box-shadow:var(--shadow);
+    transform:translateX(105%);transition:transform .28s ease;
+    display:flex;flex-direction:column;
+  }
+  .drawer.show{transform:none}
+  .drawer-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 22px;border-bottom:1px solid var(--line);
+  }
+  .drawer-head h3{margin:0;font-size:20px;font-weight:900}
+  .x-btn{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);font-size:18px;display:grid;place-items:center;flex:none;
+  }
+  .drawer-body{flex:1;overflow-y:auto;padding:18px 22px}
+  .ship-bar{background:var(--surface2);border-radius:12px;padding:13px 15px;margin-bottom:18px;font-size:14px}
+  .ship-bar .track{height:8px;border-radius:99px;background:var(--line);margin-top:9px;overflow:hidden}
+  .ship-bar .fill{height:100%;background:var(--teal);border-radius:99px;transition:width .35s ease}
+  .cart-item{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .cart-thumb{width:72px;height:72px;border-radius:13px;display:grid;place-items:center;flex:none}
+  .cart-thumb svg{width:62%}
+  .cart-info{flex:1;min-width:0}
+  .cart-info b{font-size:15.5px;line-height:1.4;display:block}
+  .cart-info .unit{color:var(--muted);font-size:13.5px}
+  .qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;margin-top:8px}
+  .qty button{width:36px;height:36px;border:0;background:none;font-size:17px;font-weight:700}
+  .qty output{min-width:26px;text-align:center;font-weight:700}
+  .cart-right{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+  .cart-right .sum{font-weight:900}
+  .remove{border:0;background:none;color:var(--muted);font-size:13.5px;text-decoration:underline;min-height:36px;padding:0 2px}
+  .remove:hover{color:var(--accent)}
+  .cart-empty{text-align:center;color:var(--muted);padding:52px 10px}
+  .cart-empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:8px}
+  .drawer-foot{border-top:1px solid var(--line);padding:18px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .promo{display:flex;gap:9px;margin-bottom:14px}
+  .promo input{
+    flex:1;border:1px solid var(--line);border-radius:11px;padding:0 13px;
+    background:var(--surface);text-transform:uppercase;min-width:0;
+  }
+  .promo button{border:1px solid var(--line);background:var(--surface2);border-radius:11px;font-weight:700;padding:0 18px}
+  .promo-msg{font-size:13.5px;margin:-6px 0 12px;color:var(--teal);font-weight:700}
+  .promo-msg.err{color:var(--accent)}
+  .totals{display:grid;gap:7px;font-size:15px;margin-bottom:16px}
+  .totals .row{display:flex;justify-content:space-between;color:var(--muted)}
+  .totals .row.grand{color:var(--ink);font-weight:900;font-size:19px;border-top:1px dashed var(--line);padding-top:11px;margin-top:4px}
+  .totals .free{color:var(--teal);font-weight:700}
+  .checkout-btn{width:100%}
+
+  .modal{
+    position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;
+    opacity:0;pointer-events:none;transition:opacity .22s ease;
+  }
+  .modal.show{opacity:1;pointer-events:auto}
+  .modal-card{
+    background:var(--surface);border-radius:22px;box-shadow:var(--shadow);
+    width:min(680px,100%);max-height:92dvh;overflow-y:auto;position:relative;
+  }
+  .modal .x-btn{position:absolute;top:14px;right:14px;z-index:2}
+  .qv{display:grid;grid-template-columns:1fr 1fr}
+  .qv-thumb{display:grid;place-items:center;min-height:320px}
+  .qv-thumb svg{width:58%}
+  .qv-body{padding:30px 28px}
+  .qv-body h3{margin:4px 0 8px;font-size:25px;font-weight:900;line-height:1.3}
+  .qv-body .desc{color:var(--muted);line-height:1.75;font-size:15px}
+  .qv-body .specs{margin:14px 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px}
+  .qv-body .specs li::before{content:"✓ ";color:var(--teal);font-weight:900}
+  .qv-row{display:flex;align-items:center;gap:14px;margin:18px 0;flex-wrap:wrap}
+  .form-body{padding:30px 30px 34px}
+  .form-body h3{margin:0 0 6px;font-size:24px;font-weight:900}
+  .form-body .hint{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0 0 22px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px}
+  .field input,.field textarea{
+    width:100%;border:1px solid var(--line);border-radius:11px;
+    padding:11px 13px;background:var(--surface);font-size:15.5px;
+  }
+  .field input:focus,.field textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .pay-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pay-opt{
+    border:1px solid var(--line);border-radius:12px;padding:13px 8px;text-align:center;
+    font-weight:700;font-size:14.5px;cursor:pointer;display:block;
+  }
+  .pay-opt input{position:absolute;opacity:0;pointer-events:none}
+  .pay-opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--accent)}
+  .order-sum{background:var(--surface2);border-radius:13px;padding:15px 17px;margin:20px 0;font-size:15px;display:grid;gap:6px}
+  .order-sum .row{display:flex;justify-content:space-between;color:var(--muted)}
+  .order-sum .row.grand{color:var(--ink);font-weight:900;font-size:18px}
+  .success{text-align:center;padding:44px 34px}
+  .success .ok{
+    width:74px;height:74px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;margin:0 auto 20px;
+  }
+  .success h3{font-size:26px;font-weight:900;margin:0 0 10px}
+  .success p{color:var(--muted);line-height:1.8;margin:0 0 8px}
+  .success .oid{font-weight:900;color:var(--ink);font-size:17px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);z-index:90;
+    background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;
+    padding:13px 22px;border-radius:999px;box-shadow:var(--shadow);
+    transition:transform .3s ease;max-width:92vw;text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0)}
+  .fly-dot{
+    position:fixed;z-index:95;width:18px;height:18px;border-radius:50%;
+    background:var(--accent);pointer-events:none;
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .hero{padding-top:34px}
+    .hero-art{min-height:400px}
+    .perks{grid-template-columns:1fr}
+    nav.main{display:none}
+    .qv{grid-template-columns:1fr}
+    .qv-thumb{min-height:230px}
+    .tool-right{margin-left:0}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .card-body{padding:13px 14px 15px}
+    .card h3{font-size:15.5px}
+    .price{font-size:18px}
+    .old{font-size:13px}
+    .card-actions{flex-direction:column}
+    .view-btn{min-height:40px}
+    .search{order:3;flex-basis:100%}
+    .head-actions{margin-left:auto}
+    .icon-btn{padding:0 13px}
+    .icon-btn .lbl{display:none}
+    .pay-row{grid-template-columns:1fr}
+    .form-body{padding:24px 20px 28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="#top">選物所<span>.</span><small>SELECT STORE</small></a>
+    <nav class="main" aria-label="主選單">
+      <a href="#shop">全部商品</a>
+    </nav>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="searchInput" type="search" placeholder="搜尋商品，例如：耳機、筆記本…" aria-label="搜尋商品" />
+    </label>
+    <div class="head-actions">
+      <button class="icon-btn" id="favHeadBtn" aria-label="只看收藏">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 6.9 5.6 5 8 5c1.7 0 3.2.9 4 2.2C12.8 5.9 14.3 5 16 5c2.4 0 4.5 1.9 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9Z"/></svg>
+        <span class="lbl">收藏</span><span class="badge" id="favBadge" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="開啟購物車">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.4l2.2 11.2a1.8 1.8 0 0 0 1.8 1.4h8.4a1.8 1.8 0 0 0 1.8-1.4L21 8H6"/><circle cx="10" cy="20.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="17.6" cy="20.4" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <span class="lbl">購物車</span><span class="badge" id="cartBadge" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>日常好物，<br />一次<em>選齊</em>。</h1>
+        <p class="lead">文具、生活、3C 與居家選品都在這裡，挑好喜歡的，加入購物車一次帶走。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#shop">開始選購</a>
+          <span class="hero-chip">滿 NT$1,000 免運</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-card hc1" data-hero="3"></div>
+        <div class="hero-card hc2" data-hero="1"></div>
+        <div class="hero-card hc3" data-hero="9"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="perks">
+      <div class="perk">
+        <div class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg></div>
+        <div><b>滿 NT$1,000 免運</b><span>未滿酌收 NT$80，購物車裡有免運進度條隨時提醒。</span></div>
+      </div>
+      <div class="perk">
+        <div class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg></div>
+        <div><b>7 天鑑賞期</b><span>收到商品不合適，7 天內可申請退換貨。</span></div>
+      </div>
+      <div class="perk">
+        <div class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></div>
+        <div><b>優惠碼 WELCOME10</b><span>結帳輸入即可享 9 折，先在購物車裡試試看。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>全部商品</h2>
+        <span class="count" id="resultCount"></span>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="catChips" role="group" aria-label="商品分類"></div>
+        <div class="tool-right">
+          <label>價格上限
+            <input type="range" id="priceRange" min="300" max="3500" step="100" value="3500" aria-label="價格上限" />
+            <span id="priceLabel">NT$3,500</span>
+          </label>
+          <label>排序
+            <select id="sortSelect" aria-label="排序方式">
+              <option value="featured">推薦排序</option>
+              <option value="price-asc">價格：低到高</option>
+              <option value="price-desc">價格：高到低</option>
+              <option value="rating">評分最高</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top">選物所<span>.</span></a>
+    <span>日常好物，一次選齊</span>
+    <a href="#shop">回到商品 ↑</a>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="購物車" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>購物車 <span id="cartHeadCount" style="color:var(--muted);font-size:15px"></span></h3>
+    <button class="x-btn" id="closeCart" aria-label="關閉購物車">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= 商品資料 ================= */
+var PRODUCTS = [
+  {id:1, name:"霧面保溫杯 500ml", cat:"生活", price:680, old:850, rating:4.8, reviews:324, badge:"熱賣", icon:"cup", bg:"#ffe3d9", colors:["#f04e30","#14202e","#0e7c86"], desc:"雙層真空不鏽鋼，保溫保冷一整天。霧面烤漆不留指紋，杯口寬好清洗，通勤與辦公都合適。", specs:["容量 500ml，約 280g","保溫 6 小時／保冷 12 小時","304 不鏽鋼內膽"]},
+  {id:2, name:"厚磅帆布托特包", cat:"生活", price:890, old:0, rating:4.7, reviews:186, badge:"新品", icon:"bag", bg:"#d7ecec", colors:["#e8dcc3","#14202e","#7a8b6f"], desc:"16 安士厚磅帆布，裝得下 14 吋筆電與水壺。內側拉鍊袋收納鑰匙與卡片，肩帶加寬不勒肩。", specs:["尺寸 38 × 36 × 12 cm","可放 14 吋筆電","內側拉鍊暗袋"]},
+  {id:3, name:"無線藍牙耳機", cat:"3C", price:2490, old:3290, rating:4.9, reviews:1024, badge:"-24%", icon:"earbuds", bg:"#dde6f5", colors:["#ffffff","#14202e"], desc:"主動降噪加上通透模式，單次續航 8 小時、充電盒總續航 32 小時。低延遲模式看影片不卡聲。", specs:["藍牙 5.3，支援多點連接","IPX5 防潑水","USB-C 快充，充 10 分鐘聽 2 小時"]},
+  {id:4, name:"靜音機械鍵盤 84 鍵", cat:"3C", price:3290, old:0, rating:4.8, reviews:412, badge:"熱賣", icon:"keyboard", bg:"#e6ddf5", colors:["#14202e","#f2f2f2","#0e7c86"], desc:"84 鍵精簡配列省桌面空間，靜音軸辦公室也不吵。三模連接可在電腦、平板、手機間一鍵切換。", specs:["藍牙／2.4G／USB-C 三模","熱插拔軸座","續航約 60 小時"]},
+  {id:5, name:"USB-C 編織快充線 1.5m", cat:"3C", price:390, old:520, rating:4.6, reviews:768, badge:"-25%", icon:"cable", bg:"#fdeec9", colors:["#14202e","#f04e30","#ffffff"], desc:"100W 快充規格，尼龍編織外皮耐彎折。1.5 公尺長度，床邊、沙發、辦公桌都夠用。", specs:["支援 100W PD 快充","編織外皮，通過 3 萬次彎折測試","鋁合金接頭"]},
+  {id:6, name:"A5 點陣筆記本", cat:"文具", price:320, old:0, rating:4.9, reviews:540, badge:"", icon:"notebook", bg:"#d9efd9", colors:["#0e7c86","#f5a623","#14202e"], desc:"100gsm 米色點陣紙，鋼筆書寫不暈染。180 度攤平裝訂，附兩條書籤帶與內頁編號。", specs:["192 頁，5mm 點陣","硬殼封面，附彈性束帶","內頁編號＋目錄頁"]},
+  {id:7, name:"金屬鋼筆 F 尖", cat:"文具", price:1280, old:1580, rating:4.7, reviews:231, badge:"-19%", icon:"pen", bg:"#f5dede", colors:["#14202e","#8a6d3b","#5d6f80"], desc:"鋁合金筆身輕量好握，德製 F 尖書寫滑順。附吸墨器與一管墨水，開盒就能寫。", specs:["筆尖 F（細字）","附吸墨器＋墨水管","禮盒包裝"]},
+  {id:8, name:"桌面收納盒 三格", cat:"文具", price:560, old:0, rating:4.5, reviews:149, badge:"新品", icon:"box", bg:"#e8e3d5", colors:["#e8dcc3","#ffffff","#14202e"], desc:"三格分區放筆、便條與小物，霧面材質不反光。底部防滑墊，抽拿東西不會整盒滑走。", specs:["尺寸 24 × 12 × 10 cm","三格分區＋手機槽","底部防滑矽膠墊"]},
+  {id:9, name:"香氛蠟燭・雪松與鼠尾草", cat:"居家", price:720, old:900, rating:4.8, reviews:367, badge:"熱賣", icon:"candle", bg:"#fde8d7", colors:["#f5a623","#7a8b6f"], desc:"大豆蠟手工灌注，雪松與鼠尾草的沉穩木質香。燃燒約 45 小時，玻璃杯用完可當收納。", specs:["200g，燃燒約 45 小時","大豆蠟＋棉芯","附木蓋"]},
+  {id:10, name:"手作陶瓷馬克杯組（2 入）", cat:"居家", price:980, old:0, rating:4.9, reviews:203, badge:"", icon:"mug", bg:"#d7ecec", colors:["#0e7c86","#f04e30","#e8dcc3"], desc:"陶藝工作室手拉坯製作，每只紋理略有不同。350ml 容量，咖啡、茶、湯都合適。", specs:["350ml × 2 入","可微波、可進洗碗機","手工製作，個體略有差異"]},
+  {id:11, name:"LED 護眼桌燈", cat:"居家", price:1580, old:1980, rating:4.7, reviews:458, badge:"-20%", icon:"lamp", bg:"#dde6f5", colors:["#ffffff","#14202e"], desc:"五段色溫、三段亮度，無頻閃護眼光源。燈臂可任意調整角度，底座附手機架。", specs:["色溫 2700K–6500K","無頻閃，Ra>90 演色性","USB-C 供電"]},
+  {id:12, name:"旅行收納袋 三件組", cat:"生活", price:640, old:800, rating:4.6, reviews:295, badge:"-20%", icon:"pouch", bg:"#e6ddf5", colors:["#5d6f80","#f04e30","#0e7c86"], desc:"大中小三件分裝衣物、盥洗與 3C 配件，網布透氣一眼找到東西。壓縮設計省行李空間。", specs:["大／中／小三件組","透氣網布＋雙拉鍊","可水洗"]},
+];
+var CATS = ["全部","生活","3C","文具","居家"];
+var FREE_SHIP = 1000, SHIP_FEE = 80;
+
+/* ================= 商品插圖（SVG 線條圖） ================= */
+var ICONS = {
+  cup:'<path d="M42 30h36l-3.4 66a7 7 0 0 1-7 6.6H52.4a7 7 0 0 1-7-6.6Z"/><path d="M40 30h40M44 52h32"/><path d="M66 30l6-14"/>',
+  bag:'<path d="M34 44h52l4 58H30Z"/><path d="M47 44v-6a13 13 0 0 1 26 0v6"/><path d="M47 58h26"/>',
+  earbuds:'<rect x="30" y="60" width="60" height="38" rx="13"/><circle cx="46" cy="38" r="10"/><path d="M46 48v12"/><circle cx="74" cy="38" r="10"/><path d="M74 48v12"/><circle cx="60" cy="79" r="3.4" fill="currentColor" stroke="none"/>',
+  keyboard:'<rect x="22" y="42" width="76" height="40" rx="8"/><path d="M32 56h8M46 56h8M60 56h8M74 56h8M32 70h8M74 70h8"/><path d="M46 70h28"/>',
+  cable:'<circle cx="52" cy="68" r="24"/><circle cx="52" cy="68" r="13"/><path d="M70 52l14-14"/><rect x="82" y="24" width="14" height="10" rx="3" transform="rotate(45 89 29)"/>',
+  notebook:'<rect x="36" y="24" width="50" height="74" rx="6"/><path d="M47 24v74"/><circle cx="41.5" cy="38" r="2" fill="currentColor" stroke="none"/><circle cx="41.5" cy="54" r="2" fill="currentColor" stroke="none"/><circle cx="41.5" cy="70" r="2" fill="currentColor" stroke="none"/><circle cx="41.5" cy="86" r="2" fill="currentColor" stroke="none"/><path d="M56 44h20M56 58h20M56 72h13"/>',
+  pen:'<path d="M78 22 96 40 52 84l-16 6 6-16Z"/><path d="m70 30 18 18"/><path d="M42 78l-6 12 12-6"/>',
+  box:'<path d="M28 52h64v44H28Z"/><path d="M28 52l10-18h44l10 18"/><path d="M49 52v44M71 52v44"/>',
+  candle:'<path d="M40 50h40v46a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6Z"/><path d="M40 64h40"/><path d="M60 46c-5-6-5-12 0-18 5 6 5 12 0 18Z"/><path d="M60 46v6"/>',
+  mug:'<path d="M34 44h44v40a12 12 0 0 1-12 12H46a12 12 0 0 1-12-12Z"/><path d="M78 54h6a11 11 0 0 1 0 22h-6"/><path d="M48 34c0-5 5-5 5-10M64 34c0-5 5-5 5-10"/>',
+  lamp:'<path d="M44 26h32l8 26H36Z"/><path d="M60 52v34"/><path d="M42 96h36"/><path d="M48 86h24"/>',
+  pouch:'<rect x="28" y="40" width="64" height="48" rx="12"/><path d="M28 56h64"/><circle cx="78" cy="56" r="4"/><path d="M78 60v8"/>'
+};
+function iconSvg(name){
+  return '<svg viewBox="0 0 120 120" fill="none" stroke="#1b2a3a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" color="#1b2a3a" aria-hidden="true">'+(ICONS[name]||"")+'</svg>';
+}
+
+/* ================= 狀態 ================= */
+var state = {cat:"全部", query:"", sort:"featured", maxPrice:3500, favOnly:false};
+var favs = {};            /* id -> true */
+var cart = {};            /* id -> qty */
+var promoApplied = false;
+var colorPick = {};       /* id -> color index */
+
+function $(s){return document.querySelector(s);}
+function money(n){return "NT$"+n.toLocaleString("zh-TW");}
+function byId(id){for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i];}
+function stars(r){
+  var full = Math.round(r), s = "";
+  for(var i=0;i<5;i++) s += i<full ? "★" : "☆";
+  return s;
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){t.classList.remove("show");}, 2200);
+}
+
+/* ================= 商品列表 ================= */
+function renderChips(){
+  $("#catChips").innerHTML = CATS.map(function(c){
+    return '<button class="chip'+(state.cat===c?" on":"")+'" data-cat="'+c+'">'+c+'</button>';
+  }).join("");
+}
+function visibleProducts(){
+  var list = PRODUCTS.filter(function(p){
+    if(state.cat!=="全部" && p.cat!==state.cat) return false;
+    if(p.price > state.maxPrice) return false;
+    if(state.favOnly && !favs[p.id]) return false;
+    if(state.query){
+      var q = state.query.toLowerCase();
+      var hay = (p.name+" "+p.cat+" "+p.desc).toLowerCase();
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+  if(state.sort==="price-asc") list.sort(function(a,b){return a.price-b.price;});
+  if(state.sort==="price-desc") list.sort(function(a,b){return b.price-a.price;});
+  if(state.sort==="rating") list.sort(function(a,b){return b.rating-a.rating;});
+  return list;
+}
+function cardHtml(p){
+  var pick = colorPick[p.id]||0;
+  var dots = p.colors.map(function(c,i){
+    return '<button class="dot'+(i===pick?" on":"")+'" data-dot="'+p.id+':'+i+'" style="background:'+c+'" aria-label="選擇顏色"></button>';
+  }).join("");
+  var tag = p.badge ? '<span class="tag'+(p.badge.charAt(0)==="-"?" sale":"")+'">'+p.badge+'</span>' : "";
+  return '<article class="card">'
+    + '<div class="thumb" style="background:'+p.bg+'">'+tag
+    +   '<button class="fav-btn'+(favs[p.id]?" on":"")+'" data-fav="'+p.id+'" aria-label="收藏 '+p.name+'">'
+    +     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 6.9 5.6 5 8 5c1.7 0 3.2.9 4 2.2C12.8 5.9 14.3 5 16 5c2.4 0 4.5 1.9 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9Z"/></svg>'
+    +   '</button>'+iconSvg(p.icon)
+    + '</div>'
+    + '<div class="card-body">'
+    +   '<span class="cat">'+p.cat+'</span>'
+    +   '<h3>'+p.name+'</h3>'
+    +   '<div class="stars">'+stars(p.rating)+'<span>'+p.rating.toFixed(1)+'（'+p.reviews+' 則評價）</span></div>'
+    +   '<div class="dots">'+dots+'</div>'
+    +   '<div class="price-row"><span class="price">'+money(p.price)+'</span>'
+    +     (p.old?'<span class="old">'+money(p.old)+'</span>':"")
+    +   '</div>'
+    +   '<div class="card-actions">'
+    +     '<button class="add-btn" data-add="'+p.id+'">加入購物車</button>'
+    +     '<button class="view-btn" data-view="'+p.id+'">詳情</button>'
+    +   '</div>'
+    + '</div></article>';
+}
+function renderProducts(){
+  var list = visibleProducts();
+  $("#resultCount").textContent = "共 "+list.length+" 件商品" + (state.favOnly?"（只看收藏）":"");
+  $("#productGrid").innerHTML = list.length
+    ? list.map(cardHtml).join("")
+    : '<div class="empty"><b>找不到符合的商品</b>換個關鍵字，或放寬價格上限與分類再試試。</div>';
+}
+
+/* ================= 購物車 ================= */
+function cartCount(){var n=0;for(var k in cart)n+=cart[k];return n;}
+function cartSubtotal(){var s=0;for(var k in cart)s+=byId(+k).price*cart[k];return s;}
+function totals(){
+  var sub = cartSubtotal();
+  var discount = promoApplied ? Math.round(sub*0.1) : 0;
+  var ship = sub===0 ? 0 : (sub-discount>=FREE_SHIP ? 0 : SHIP_FEE);
+  return {sub:sub, discount:discount, ship:ship, grand:sub-discount+ship};
+}
+function updateBadges(){
+  var c = cartCount(), f = Object.keys(favs).length;
+  var cb = $("#cartBadge"), fb = $("#favBadge");
+  cb.textContent = c; cb.hidden = c===0;
+  fb.textContent = f; fb.hidden = f===0;
+  $("#cartHeadCount").textContent = c ? "（"+c+" 件）" : "";
+}
+function renderCart(){
+  updateBadges();
+  var body = $("#cartBody"), foot = $("#cartFoot");
+  var ids = Object.keys(cart);
+  if(!ids.length){
+    body.innerHTML = '<div class="cart-empty"><b>購物車是空的</b>去逛逛，把喜歡的商品加進來吧。</div>';
+    foot.innerHTML = '<button class="btn btn-primary checkout-btn" id="goShop">去逛商品</button>';
+    $("#goShop").onclick = function(){closeCart();document.getElementById("shop").scrollIntoView({behavior:"smooth"});};
+    return;
+  }
+  var t = totals();
+  var remain = FREE_SHIP - (t.sub - t.discount);
+  var pct = Math.min(100, Math.round((t.sub-t.discount)/FREE_SHIP*100));
+  var shipHtml = '<div class="ship-bar">'
+    + (remain>0 ? '再買 <b>'+money(remain)+'</b> 就免運' : '<b>已達免運門檻</b>，運費 NT$0')
+    + '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+  var items = ids.map(function(id){
+    var p = byId(+id), q = cart[id];
+    return '<div class="cart-item">'
+      + '<div class="cart-thumb" style="background:'+p.bg+'">'+iconSvg(p.icon)+'</div>'
+      + '<div class="cart-info"><b>'+p.name+'</b><span class="unit">'+money(p.price)+' / 件</span><br>'
+      +   '<span class="qty"><button data-dec="'+id+'" aria-label="減少數量">−</button><output>'+q+'</output><button data-inc="'+id+'" aria-label="增加數量">＋</button></span>'
+      + '</div>'
+      + '<div class="cart-right"><span class="sum">'+money(p.price*q)+'</span>'
+      +   '<button class="remove" data-remove="'+id+'">移除</button></div>'
+      + '</div>';
+  }).join("");
+  body.innerHTML = shipHtml + items;
+  foot.innerHTML =
+      '<div class="promo"><input id="promoInput" placeholder="優惠碼（試試 WELCOME10）" value="'+(promoApplied?"WELCOME10":"")+'" aria-label="優惠碼">'
+    + '<button id="promoBtn">'+(promoApplied?"已套用":"套用")+'</button></div>'
+    + '<div class="promo-msg" id="promoMsg"></div>'
+    + '<div class="totals">'
+    +   '<div class="row"><span>小計</span><span>'+money(t.sub)+'</span></div>'
+    +   (t.discount?'<div class="row"><span>優惠碼 9 折</span><span>−'+money(t.discount)+'</span></div>':"")
+    +   '<div class="row"><span>運費</span>'+(t.ship===0?'<span class="free">免運</span>':'<span>'+money(t.ship)+'</span>')+'</div>'
+    +   '<div class="row grand"><span>總計</span><span>'+money(t.grand)+'</span></div>'
+    + '</div>'
+    + '<button class="btn btn-primary checkout-btn" id="checkoutBtn">前往結帳</button>';
+  $("#promoBtn").onclick = applyPromo;
+  $("#promoInput").addEventListener("keydown",function(e){if(e.key==="Enter")applyPromo();});
+  $("#checkoutBtn").onclick = openCheckout;
+}
+function applyPromo(){
+  var v = $("#promoInput").value.trim().toUpperCase();
+  var msg = $("#promoMsg");
+  if(v==="WELCOME10"){
+    promoApplied = true; renderCart();
+    $("#promoMsg").textContent = "優惠碼套用成功，已折抵 10%。";
+    toast("優惠碼套用成功");
+  }else{
+    promoApplied = false;
+    msg.textContent = "這個優惠碼無效，試試 WELCOME10。";
+    msg.classList.add("err");
+  }
+}
+function addToCart(id, qty, fromEl){
+  cart[id] = (cart[id]||0) + (qty||1);
+  renderCart();
+  toast("已加入購物車："+byId(id).name);
+  if(fromEl) flyToCart(fromEl);
+}
+function flyToCart(fromEl){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var a = fromEl.getBoundingClientRect(), b = $("#cartBtn").getBoundingClientRect();
+  var dot = document.createElement("div");
+  dot.className = "fly-dot";
+  dot.style.left = (a.left+a.width/2-9)+"px";
+  dot.style.top = (a.top+a.height/2-9)+"px";
+  document.body.appendChild(dot);
+  var dx = (b.left+b.width/2)-(a.left+a.width/2);
+  var dy = (b.top+b.height/2)-(a.top+a.height/2);
+  dot.animate([
+    {transform:"translate(0,0) scale(1)",opacity:1},
+    {transform:"translate("+dx+"px,"+dy+"px) scale(.35)",opacity:.7}
+  ],{duration:620,easing:"cubic-bezier(.3,.7,.4,1)"}).onfinish = function(){dot.remove();};
+}
+
+/* ================= 抽屜與彈窗 ================= */
+function lockScroll(on){document.body.style.overflow = on ? "hidden" : "";}
+function openCart(){
+  renderCart();
+  $("#cartDrawer").classList.add("show");
+  $("#cartDrawer").setAttribute("aria-hidden","false");
+  $("#overlay").classList.add("show");
+  lockScroll(true);
+}
+function closeCart(){
+  $("#cartDrawer").classList.remove("show");
+  $("#cartDrawer").setAttribute("aria-hidden","true");
+  if(!$("#modal").classList.contains("show")){ $("#overlay").classList.remove("show"); lockScroll(false); }
+}
+function openModal(html){
+  $("#modalCard").innerHTML = '<button class="x-btn" id="modalX" aria-label="關閉">✕</button>' + html;
+  $("#modal").classList.add("show");
+  $("#modal").setAttribute("aria-hidden","false");
+  $("#overlay").classList.add("show");
+  lockScroll(true);
+  $("#modalX").onclick = closeModal;
+}
+function closeModal(){
+  $("#modal").classList.remove("show");
+  $("#modal").setAttribute("aria-hidden","true");
+  if(!$("#cartDrawer").classList.contains("show")){ $("#overlay").classList.remove("show"); lockScroll(false); }
+}
+
+function openQuickView(id){
+  var p = byId(id), qty = 1, pick = colorPick[id]||0;
+  var dots = p.colors.map(function(c,i){
+    return '<button class="dot'+(i===pick?" on":"")+'" data-qdot="'+i+'" style="background:'+c+';width:28px;height:28px" aria-label="選擇顏色"></button>';
+  }).join("");
+  openModal(
+      '<div class="qv">'
+    + '<div class="qv-thumb" style="background:'+p.bg+'">'+iconSvg(p.icon)+'</div>'
+    + '<div class="qv-body">'
+    +   '<span class="cat">'+p.cat+'</span>'
+    +   '<h3>'+p.name+'</h3>'
+    +   '<div class="stars">'+stars(p.rating)+'<span>'+p.rating.toFixed(1)+'（'+p.reviews+' 則評價）</span></div>'
+    +   '<p class="desc">'+p.desc+'</p>'
+    +   '<ul class="specs">'+p.specs.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ul>'
+    +   '<div class="dots" id="qvDots">'+dots+'</div>'
+    +   '<div class="qv-row"><span class="price">'+money(p.price)+'</span>'
+    +     (p.old?'<span class="old">'+money(p.old)+'</span>':"")
+    +     '<span class="qty"><button id="qvDec" aria-label="減少數量">−</button><output id="qvQty">1</output><button id="qvInc" aria-label="增加數量">＋</button></span>'
+    +   '</div>'
+    +   '<button class="btn btn-primary" id="qvAdd" style="width:100%">加入購物車</button>'
+    + '</div></div>'
+  );
+  $("#qvDec").onclick = function(){qty=Math.max(1,qty-1);$("#qvQty").textContent=qty;};
+  $("#qvInc").onclick = function(){qty=Math.min(99,qty+1);$("#qvQty").textContent=qty;};
+  $("#qvDots").addEventListener("click",function(e){
+    var b = e.target.closest("[data-qdot]"); if(!b) return;
+    colorPick[id] = +b.getAttribute("data-qdot");
+    var all = $("#qvDots").children;
+    for(var i=0;i<all.length;i++) all[i].classList.toggle("on", i===colorPick[id]);
+    renderProducts();
+  });
+  $("#qvAdd").onclick = function(){ addToCart(id, qty); closeModal(); openCart(); };
+}
+
+function openCheckout(){
+  var t = totals();
+  if(!cartCount()) return;
+  closeCart();
+  openModal(
+      '<div class="form-body">'
+    + '<h3>結帳</h3>'
+    + '<p class="hint">填寫收件資訊後送出訂單。這是前端示範流程，不會真的扣款或送出資料。</p>'
+    + '<form id="checkoutForm">'
+    +   '<div class="field"><label for="fName">收件人姓名</label><input id="fName" required placeholder="例如：王小明" autocomplete="name"></div>'
+    +   '<div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" required placeholder="you@example.com" autocomplete="email"></div>'
+    +   '<div class="field"><label for="fAddr">收件地址</label><input id="fAddr" required placeholder="縣市、區、街道門牌" autocomplete="street-address"></div>'
+    +   '<div class="field"><label>付款方式</label><div class="pay-row">'
+    +     '<label class="pay-opt"><input type="radio" name="pay" value="信用卡" checked>信用卡</label>'
+    +     '<label class="pay-opt"><input type="radio" name="pay" value="貨到付款">貨到付款</label>'
+    +     '<label class="pay-opt"><input type="radio" name="pay" value="超商取貨付款">超商取貨</label>'
+    +   '</div></div>'
+    +   '<div class="order-sum">'
+    +     '<div class="row"><span>商品（'+cartCount()+' 件）</span><span>'+money(t.sub)+'</span></div>'
+    +     (t.discount?'<div class="row"><span>優惠折抵</span><span>−'+money(t.discount)+'</span></div>':"")
+    +     '<div class="row"><span>運費</span><span>'+(t.ship===0?"免運":money(t.ship))+'</span></div>'
+    +     '<div class="row grand"><span>應付總額</span><span>'+money(t.grand)+'</span></div>'
+    +   '</div>'
+    +   '<button class="btn btn-primary" type="submit" style="width:100%">送出訂單 '+money(t.grand)+'</button>'
+    + '</form></div>'
+  );
+  $("#checkoutForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name = $("#fName").value.trim();
+    var pay = document.querySelector('input[name="pay"]:checked').value;
+    var oid = "SL" + Date.now().toString().slice(-8);
+    var grand = totals().grand, count = cartCount();
+    cart = {}; promoApplied = false; renderCart();
+    openModal(
+        '<div class="success">'
+      + '<div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></div>'
+      + '<h3>訂單成立，謝謝你！</h3>'
+      + '<p class="oid">訂單編號 '+oid+'</p>'
+      + '<p>'+name+'，你訂購了 '+count+' 件商品，總額 '+money(grand)+'（'+pay+'）。<br>我們會盡快出貨，確認信已寄到你的信箱（示範）。</p>'
+      + '<button class="btn btn-primary" id="successClose" style="margin-top:16px">繼續購物</button>'
+      + '</div>'
+    );
+    $("#successClose").onclick = closeModal;
+  });
+}
+
+/* ================= 事件綁定 ================= */
+$("#catChips").addEventListener("click",function(e){
+  var b = e.target.closest("[data-cat]"); if(!b) return;
+  state.cat = b.getAttribute("data-cat");
+  renderChips(); renderProducts();
+});
+$("#searchInput").addEventListener("input",function(e){
+  state.query = e.target.value.trim();
+  renderProducts();
+});
+$("#sortSelect").addEventListener("change",function(e){
+  state.sort = e.target.value; renderProducts();
+});
+$("#priceRange").addEventListener("input",function(e){
+  state.maxPrice = +e.target.value;
+  $("#priceLabel").textContent = money(state.maxPrice);
+  renderProducts();
+});
+function toggleFavOnly(){
+  state.favOnly = !state.favOnly;
+  $("#favHeadBtn").classList.toggle("fav-toggle", true);
+  $("#favHeadBtn").classList.toggle("on", state.favOnly);
+  renderProducts();
+  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+$("#favHeadBtn").addEventListener("click",toggleFavOnly);
+
+$("#productGrid").addEventListener("click",function(e){
+  var add = e.target.closest("[data-add]");
+  var view = e.target.closest("[data-view]");
+  var fav = e.target.closest("[data-fav]");
+  var dot = e.target.closest("[data-dot]");
+  if(add){ addToCart(+add.getAttribute("data-add"), 1, add); return; }
+  if(view){ openQuickView(+view.getAttribute("data-view")); return; }
+  if(fav){
+    var id = +fav.getAttribute("data-fav");
+    if(favs[id]){ delete favs[id]; toast("已取消收藏"); }
+    else{ favs[id] = true; toast("已加入收藏："+byId(id).name); }
+    updateBadges(); renderProducts(); return;
+  }
+  if(dot){
+    var parts = dot.getAttribute("data-dot").split(":");
+    colorPick[+parts[0]] = +parts[1];
+    renderProducts();
+  }
+});
+
+$("#cartBody").addEventListener("click",function(e){
+  var inc = e.target.closest("[data-inc]");
+  var dec = e.target.closest("[data-dec]");
+  var rem = e.target.closest("[data-remove]");
+  if(inc){ cart[inc.getAttribute("data-inc")]++; renderCart(); }
+  if(dec){
+    var id = dec.getAttribute("data-dec");
+    cart[id]--; if(cart[id]<=0) delete cart[id];
+    renderCart();
+  }
+  if(rem){ delete cart[rem.getAttribute("data-remove")]; renderCart(); toast("已移除商品"); }
+});
+
+$("#cartBtn").addEventListener("click",openCart);
+$("#closeCart").addEventListener("click",closeCart);
+$("#overlay").addEventListener("click",function(){closeCart();closeModal();});
+$("#modal").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ closeCart(); closeModal(); }
+});
+
+
+/* ================= 初始化 ================= */
+document.querySelectorAll("[data-hero]").forEach(function(el){
+  var p = byId(+el.getAttribute("data-hero"));
+  el.innerHTML = iconSvg(p.icon)
+    + '<div class="hc-name">'+p.name+'</div>'
+    + '<div class="hc-price">'+money(p.price)+'</div>';
+});
+renderChips();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
